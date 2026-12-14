@@ -43,7 +43,7 @@ struct DrawDiscView: View {
                 let sleeveSize = min(geo.size.width * 0.56, 236.0)
                 let discDiameter = sleeveSize * 0.94
                 let baseLeftX = (geo.size.width - sleeveSize) * 0.34
-                let discOffsetX = sleeveSize * (0.10 + pullProgress * 0.82)
+                let discOffsetX = sleeveSize * CGFloat(0.10 + pullProgress * 0.82)
 
                 ZStack(alignment: .leading) {
                     // Sliding black vinyl disc with Side A center label peeking out right side
@@ -63,7 +63,7 @@ struct DrawDiscView: View {
                             )
 
                         // Concentric sheen rings hint
-                        ForEach([0.42, 0.58, 0.74, 0.88], id: \.self) { ratio in
+                        ForEach([CGFloat(0.42), 0.58, 0.74, 0.88], id: \.self) { ratio in
                             Circle()
                                 .strokeBorder(Color.white.opacity(0.06), lineWidth: 1)
                                 .frame(width: discDiameter * ratio, height: discDiameter * ratio)

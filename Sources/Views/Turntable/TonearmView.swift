@@ -119,8 +119,8 @@ struct TonearmView: View {
                     let rIn = baseSize * 0.26
                     let rOut = baseSize * 0.32
                     var tick = Path()
-                    tick.move(to: CGPoint(x: pivot.x + cos(ang) * rIn, y: pivot.y + sin(ang) * rIn))
-                    tick.addLine(to: CGPoint(x: pivot.x + cos(ang) * rOut, y: pivot.y + sin(ang) * rOut))
+                    tick.move(to: CGPoint(x: pivot.x + CGFloat(cos(ang)) * rIn, y: pivot.y + CGFloat(sin(ang)) * rIn))
+                    tick.addLine(to: CGPoint(x: pivot.x + CGFloat(cos(ang)) * rOut, y: pivot.y + CGFloat(sin(ang)) * rOut))
                     context.stroke(tick, with: .color(theme.brassAccentColor.opacity(0.65)), lineWidth: 1.0)
                 }
 

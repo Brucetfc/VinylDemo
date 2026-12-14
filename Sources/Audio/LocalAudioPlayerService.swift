@@ -29,7 +29,7 @@ final class LocalAudioPlayerService: NSObject, MusicPlayerService, AVAudioPlayer
     var onRemoteCommandToggle: (() -> Void)?
 
     private var player: AVAudioPlayer?
-    private var progressTimer: Timer?
+    nonisolated(unsafe) private var progressTimer: Timer?
     private var fadePauseWorkItem: DispatchWorkItem?
     private var albumTitle: String = ""
     private var coverImageName: String = ""

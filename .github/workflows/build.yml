@@ -25,6 +25,8 @@ jobs:
 
       - name: Build unsigned Release app
         run: |
+          set -o pipefail
+          mkdir -p build
           xcodebuild \
             -project VinylDemo.xcodeproj \
             -scheme VinylDemo \
@@ -36,7 +38,13 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             DEVELOPMENT_TEAM="" \
-            clean build
+            clean build 2>&1 | tee build/xcodebuild.log
+
+      - name: Print build errors on failure
+        if: failure()
+        run: |
+          echo "=== XCODEBUILD ERRORS ==="
+          grep -E "error:|fatal error:|BUILD FAILED" build/xcodebuild.log | tail -n 80 || true
 
       - name: Package unsigned IPA
         run: |

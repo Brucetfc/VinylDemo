@@ -114,7 +114,7 @@ struct TurntableDeckView: View {
                         stylusPoint: stylusPoint
                     )
                     .scaleEffect(
-                        isScrubbing ? tuning.zoomScale : 1.0,
+                        isScrubbing ? CGFloat(tuning.zoomScale) : 1.0,
                         anchor: UnitPoint(x: 0.74, y: 0.55)
                     )
                     .animation(
@@ -199,8 +199,8 @@ struct TurntableDeckView: View {
                     let dotCount = 72
                     for i in 0..<dotCount {
                         let angle = Double(i) * (2.0 * .pi / Double(dotCount))
-                        let x = center.x + cos(angle) * ringRadius
-                        let y = center.y + sin(angle) * ringRadius
+                        let x = center.x + CGFloat(cos(angle)) * ringRadius
+                        let y = center.y + CGFloat(sin(angle)) * ringRadius
                         let dotSize: CGFloat = (i % 6 == 0) ? 2.1 : 1.3
                         let dotRect = CGRect(
                             x: x - dotSize * 0.5,
@@ -280,7 +280,7 @@ struct TurntableDeckView: View {
                     Circle()
                         .fill(theme.tonearmLightColor.opacity(0.55))
                         .frame(width: 3.4, height: 3.4)
-                        .offset(x: cos(rad) * r, y: sin(rad) * r)
+                        .offset(x: CGFloat(cos(rad)) * r, y: CGFloat(sin(rad)) * r)
                 }
             }
             .frame(width: mountSize, height: mountSize)
@@ -395,7 +395,7 @@ struct TurntableDeckView: View {
         )
         .shadow(color: Color.black.opacity(0.5), radius: 8, y: 3)
         // Counter-scale slightly so text stays razor sharp inside the zoomed deck
-        .scaleEffect(1.0 / max(1.1, tuning.zoomScale * 0.85))
+        .scaleEffect(CGFloat(1.0 / max(1.1, tuning.zoomScale * 0.85)))
     }
 
     // MARK: - Header & Banners
@@ -546,7 +546,7 @@ struct TurntableDeckView: View {
                             .fill(Color.white.opacity(0.12))
                         Capsule()
                             .fill(theme.brassAccentColor)
-                            .frame(width: max(4, barGeo.size.width * trackProgress))
+                            .frame(width: max(4, barGeo.size.width * CGFloat(trackProgress)))
                     }
                 }
                 .frame(height: 3.5)

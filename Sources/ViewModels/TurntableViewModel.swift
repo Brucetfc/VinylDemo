@@ -11,7 +11,7 @@ final class PlatterPhysics: ObservableObject {
     private var angularVelocity: Double = 0 // degrees per second
     private var targetVelocity: Double = 0
     private var lastTick: TimeInterval = Date.timeIntervalSinceReferenceDate
-    private var timer: Timer?
+    nonisolated(unsafe) private var timer: Timer?
 
     /// 33⅓ RPM = 200 degrees/second.
     static let standardRPMDegreesPerSec: Double = 200.0
@@ -99,14 +99,14 @@ final class TurntableViewModel<Player: MusicPlayerService>: ObservableObject {
 
     init(
         player: Player,
-        foley: FoleySoundEngine = FoleySoundEngine(),
-        haptics: HapticEngine = HapticEngine(),
-        tuning: TactileTuningConfig = TactileTuningConfig()
+        foley: FoleySoundEngine? = nil,
+        haptics: HapticEngine? = nil,
+        tuning: TactileTuningConfig? = nil
     ) {
         self.player = player
-        self.foley = foley
-        self.haptics = haptics
-        self.tuning = tuning
+        self.foley = foley ?? FoleySoundEngine()
+        self.haptics = haptics ?? HapticEngine()
+        self.tuning = tuning ?? TactileTuningConfig()
 
         if let saved = UserDefaults.standard.array(forKey: Self.unsealedStorageKey) as? [String] {
             self.unsealedAlbumIDs = Set(saved)
@@ -130,6 +130,13 @@ final class TurntableViewModel<Player: MusicPlayerService>: ObservableObject {
             .receive(on: RunLoop.main)
             .sink { [weak self] _ in
                 self?.syncTuningToEngines()
+                self?.objectWillChange.send()
+            }
+            .store(in: &cancellables)
+
+        platterPhysics.objectWillChange
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
                 self?.objectWillChange.send()
             }
             .store(in: &cancellables)

@@ -5,6 +5,7 @@ struct VinylDemoApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var viewModel: TurntableViewModel<LocalAudioPlayerService>
 
+    @MainActor
     init() {
         AudioSessionManager.shared.configure()
         let localPlayer = LocalAudioPlayerService()

@@ -82,7 +82,7 @@ struct UnwrapSleeveView: View {
                                 .mask(
                                     HStack(spacing: 0) {
                                         Color.clear
-                                            .frame(width: cardSize * min(1.0, tearProgress))
+                                            .frame(width: cardSize * CGFloat(min(1.0, tearProgress)))
                                         Color.black
                                     }
                                 )
@@ -103,7 +103,7 @@ struct UnwrapSleeveView: View {
                                         .fill(theme.brassAccentColor.opacity(0.55))
                                         .frame(width: 2)
                                 }
-                                .offset(x: cardSize * tearProgress - 7)
+                                .offset(x: cardSize * CGFloat(tearProgress) - 7)
                             }
                         }
                         .frame(width: cardSize, height: cardSize)
